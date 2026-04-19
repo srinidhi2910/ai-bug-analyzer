@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Bug Analyzer</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 60px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    p {
+      text-align: center;
+      color: #7f8c8d;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    textarea, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #2980b9;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .footer a {
+      text-decoration: none;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>AI Bug Analyzer</h1>
+    <p>Paste your error, code, and logs to debug instantly</p>
+
+    <div class="card">
+
+      <form action="/analyze" method="POST">
+
+        <label>Error Message</label>
+        <textarea name="errorMessage" required></textarea>
+
+        <label>Code Snippet</label>
+        <textarea name="codeSnippet"></textarea>
+
+        <label>Logs</label>
+        <textarea name="logs"></textarea>
+
+        <button type="submit">Analyze Bug 🚀</button>
+
+      </form>
+
+    </div>
+
+    <div class="footer">
+      <a href="/bugs">📋 View Bug History</a>
+    </div>
+
+  </div>
+
+</body>
+</html>

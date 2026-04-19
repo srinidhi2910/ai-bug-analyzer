@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bug History</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 5px;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .high { background: #e74c3c; }
+    .medium { background: #f1c40f; color: black; }
+    .low { background: #2ecc71; }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .error {
+      font-weight: bold;
+      color: #34495e;
+    }
+
+    .date {
+      font-size: 12px;
+      color: gray;
+      margin-top: 5px;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      text-decoration: none;
+      color: #3498db;
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Bug History</h1>
+
+    <% bugs.forEach(bug => { %>
+
+      <div class="card">
+
+        <div class="top">
+          <span class="error"><%= bug.errorMessage %></span>
+
+          <%
+            let severityClass = "";
+            if (bug.analysis?.severity === "High") severityClass = "high";
+            else if (bug.analysis?.severity === "Medium") severityClass = "medium";
+            else severityClass = "low";
+          %>
+
+          <span class="badge <%= severityClass %>">
+            <%= bug.analysis?.severity || "Low" %>
+          </span>
+        </div>
+
+        <p><strong>Fix:</strong> <%= bug.analysis?.fix %></p>
+
+        <div class="date">
+          <%= new Date(bug.createdAt).toDateString() %>
+        </div>
+
+      </div>
+
+    <% }) %>
+
+    <a href="/">← Back to Home</a>
+
+  </div>
+
+</body>
+</html>
